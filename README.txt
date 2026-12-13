@@ -50,6 +50,16 @@ graph TD
 
     C -.只读查询.-> DB1
     D1 -->|写入待审核提案| DB2
+
+# 使用流程
+1.在backend/.env文件中配置：
+LLM_API_KEY=填入API Key
+LLM_BASE_URL=填入模型的访问BASE_URL
+LLM_MODEL_NAME=填入所用模型名称
+2.在backend/目录下执行命令开启后端服务：
+python main.py
+3.在frontend/目录下执行命令开启前端展示页面：
+npm run dev
     DB2 --> E
     G -->|更新正式字段| DB1
     G -->|更新提案状态| DB2
