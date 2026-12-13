@@ -1,0 +1,10 @@
+meetingAgent/
+├── backend/                  # FastAPI 后端服务
+│   ├── main.py               # 后端核心代码（ORM建表、LLM抽取、防幻觉校验、5个演示接口）
+│   ├── eval_runner.py        # 自动化评测脚本（一键跑通 5 个基础与对抗 Case 并输出评测报告）
+│   ├── requirements.txt      # Python 依赖列表
+│   └── .env                  # API Key 配置文件（提交时附带 .env.example）
+├── frontend/                 # Next.js 前端工作台
+│   └── app/
+│       └── page.tsx          # 左右分屏联动高亮 & Diff 审核主界面
+└── eval_test_cases.json      # 5 组结构化评测集（含正常推进、隐含推断、防幻觉、语义反转、多数字消歧）
