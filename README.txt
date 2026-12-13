@@ -50,6 +50,10 @@ graph TD
 
     C -.只读查询.-> DB1
     D1 -->|写入待审核提案| DB2
+    DB2 --> E
+    G -->|更新正式字段| DB1
+    G -->|更新提案状态| DB2
+    G -->|记录人工决策轨迹| DB3
 
 # 使用流程
 1.在backend/.env文件中配置：
@@ -60,7 +64,3 @@ LLM_MODEL_NAME=填入所用模型名称
 python main.py
 3.在frontend/目录下执行命令开启前端展示页面：
 npm run dev
-    DB2 --> E
-    G -->|更新正式字段| DB1
-    G -->|更新提案状态| DB2
-    G -->|记录人工决策轨迹| DB3
